@@ -5,3 +5,5 @@
 //! concrete `Box<dyn Trait>` services built from providers.
 pub mod provider;
 pub use provider::*;
+pub mod container;
+pub use container::*;

@@ -4,3 +4,4 @@
 //! dependency-injection container. No business logic lives here.
 pub mod error;
 pub mod models;
+pub mod traits;

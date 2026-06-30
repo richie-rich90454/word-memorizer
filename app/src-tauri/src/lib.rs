@@ -59,9 +59,21 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>>{
         .run(tauri::generate_context!())?;
     Ok(())
 }
+/// Serializable health-check payload returned by [`get_di_health`].
+#[derive(serde::Serialize)]
+struct DiHealth{
+    status: String,
+    srs_engine: String,
+    tts_engine: String,
+}
 /// Minimal health-check command verifying the container is wired and
-/// accessible from Tauri IPC.
+/// accessible from Tauri IPC. Returns a [`DiHealth`] struct describing
+/// the wired engines.
 #[tauri::command]
-fn get_di_health(_state: tauri::State<'_, ServiceContainer>) -> String{
-    "healthy".to_string()
+fn get_di_health(_state: tauri::State<'_, ServiceContainer>) -> DiHealth{
+    DiHealth{
+        status: "healthy".to_string(),
+        srs_engine: "Sm2Engine".to_string(),
+        tts_engine: "MockTtsEngine".to_string(),
+    }
 }

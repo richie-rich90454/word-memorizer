@@ -1,4 +1,18 @@
 [package]
-name = "word-memorizer-engine"
-version.workspace = true
-edition.workspace = true
+name="word-memorizer-engine"
+version.workspace=true
+edition.workspace=true
+[dependencies]
+word-memorizer-core={path="../core"}
+proptest="1.11.0"
+rand="0.8.5"
+rand_chacha="0.3.1"
+chrono={version="0.4.45",features=["serde"]}
+serde={version="1.0.228",features=["derive"]}
+serde_json="1.0.150"
+[dev-dependencies]
+criterion="0.8.2"
+tempfile="3.27.0"
+[[bench]]
+name="sm2_benchmark"
+harness=false

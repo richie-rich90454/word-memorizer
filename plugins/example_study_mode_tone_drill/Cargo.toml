@@ -1,0 +1,4 @@
+[package]
+name = "example-study-mode-tone-drill"
+version.workspace = true
+edition.workspace = true

@@ -1,0 +1,4 @@
+[package]
+name = "piper-daemon"
+version.workspace = true
+edition.workspace = true

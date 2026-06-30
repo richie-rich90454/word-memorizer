@@ -5149,6 +5149,8 @@ dependencies = [
  "tauri",
  "tauri-build",
  "tauri-plugin-opener",
+ "word-memorizer-core",
+ "word-memorizer-engine",
 ]
 
 [[package]]

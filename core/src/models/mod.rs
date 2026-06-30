@@ -10,3 +10,5 @@ pub mod card;
 pub use card::*;
 pub mod session;
 pub use session::*;
+pub mod gamification;
+pub use gamification::*;

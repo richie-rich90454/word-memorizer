@@ -5,4 +5,5 @@
 pub mod error;
 pub mod events;
 pub mod models;
+pub mod plugin;
 pub mod traits;

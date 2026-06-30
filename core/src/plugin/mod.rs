@@ -4,3 +4,5 @@
 //! `PluginManager` loads plugins and drives their lifecycle via this trait.
 pub mod api;
 pub use api::*;
+pub mod context;
+pub use context::*;

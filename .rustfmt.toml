@@ -1,0 +1,8 @@
+max_width=9999
+blank_lines_upper_bound=0
+blank_lines_lower_bound=0
+brace_style="SameLineWhere"
+indent_style="Visual"
+hard_tabs=false
+tab_spaces=4
+remove_nested_parens=true

@@ -3,9 +3,26 @@
 //! [`Sm2Engine`] is the default [`SrsEngine`] implementation: a stateless
 //! SM‑2 scheduler with a ±10% fuzzy‑scheduling jitter and a post‑lapse ease
 //! boost. It is the canonical scheduler wired by `ContainerBuilder`.
+use rand::Rng;
 use word_memorizer_core::error::CoreError;
 use word_memorizer_core::models::progress::SkillProgress;
-use word_memorizer_core::traits::srs_engine::{Grade, ReviewContext, SrsEngine};
+use word_memorizer_core::traits::srs_engine::{grade_to_quality, Grade, ReviewContext, SrsEngine};
+/// Minimum ease factor; never schedule below this even after many lapses.
+const EASE_FLOOR: f64=1.3;
+/// Maximum ease factor after a post-lapse boost.
+const EASE_CAP: f64=2.5;
+/// Second-review fixed interval (SM‑2 step 2).
+const SECOND_INTERVAL: i32=6;
+/// Post-lapse ease multiplier applied after a reset.
+const LAPSE_BOOST: f64=1.3;
+/// Ease delta applied for a complete lapse (q=0).
+const LAPSE_EASE_DELTA: f64=-0.8;
+/// Lower bound of the ±10% scheduling jitter.
+const JITTER_LO: f64=0.9;
+/// Upper bound (exclusive) of the ±10% scheduling jitter.
+const JITTER_HI: f64=1.1;
+/// Lapse threshold: grades with quality below this trigger a reset.
+const LAPSE_THRESHOLD: f32=3.0;
 /// Stateless SM‑2 spaced‑repetition scheduler.
 ///
 /// Construct via [`Sm2Engine::new`] or [`Default`]. The engine holds no state;
@@ -17,6 +34,62 @@ impl Sm2Engine{
     pub fn new() -> Self{
         Sm2Engine
     }
+    /// SM‑2 scheduling with caller-supplied RNG (for deterministic tests).
+    fn review_internal<R: Rng>(&self, progress: &SkillProgress, grade: Grade, _context: &ReviewContext, rng: &mut R) -> Result<SkillProgress, CoreError>{
+        let quality=grade_to_quality(grade);
+        let now=chrono::Utc::now().naive_utc();
+        let mut next=progress.clone();
+        next.last_review=Some(now);
+        if quality<LAPSE_THRESHOLD{
+            // Lapse: reset repetitions and interval; apply q=0 ease delta, floor, boost, cap.
+            next.repetitions=0;
+            next.interval_days=1;
+            let mut ease=progress.ease_factor+LAPSE_EASE_DELTA;
+            if ease<EASE_FLOOR{
+                ease=EASE_FLOOR;
+            }
+            ease*=LAPSE_BOOST;
+            if ease>EASE_CAP{
+                ease=EASE_CAP;
+            }
+            next.ease_factor=ease;
+        }
+        else{
+            // Success: advance repetitions and compute the next interval.
+            next.repetitions=progress.repetitions+1;
+            next.interval_days=self.compute_success_interval(progress, rng);
+            let q=quality as f64;
+            let ease_delta=0.1-(5.0-q)*(0.08+(5.0-q)*0.02);
+            let mut ease=progress.ease_factor+ease_delta;
+            if ease<EASE_FLOOR{
+                ease=EASE_FLOOR;
+            }
+            next.ease_factor=ease;
+        }
+        let days=chrono::Duration::days(next.interval_days as i64);
+        next.next_review=now+days;
+        Ok(next)
+    }
+    /// Compute the success-branch interval using SM‑2 steps and ±10% jitter.
+    fn compute_success_interval<R: Rng>(&self, progress: &SkillProgress, rng: &mut R) -> i32{
+        if progress.repetitions==0{
+            1
+        }
+        else if progress.repetitions==1{
+            SECOND_INTERVAL
+        }
+        else{
+            let jitter=rng.gen_range(JITTER_LO..JITTER_HI);
+            let raw=progress.interval_days as f64*progress.ease_factor*jitter;
+            let rounded=raw.round() as i32;
+            if rounded<1{
+                1
+            }
+            else{
+                rounded
+            }
+        }
+    }
 }
 impl Default for Sm2Engine{
     fn default() -> Self{
@@ -24,8 +97,9 @@ impl Default for Sm2Engine{
     }
 }
 impl SrsEngine for Sm2Engine{
-    fn review(&self, _progress: &SkillProgress, _grade: Grade, _context: &ReviewContext) -> Result<SkillProgress, CoreError>{
-        Err(CoreError::Config("not implemented".to_string()))
+    fn review(&self, progress: &SkillProgress, grade: Grade, context: &ReviewContext) -> Result<SkillProgress, CoreError>{
+        let mut rng=rand::thread_rng();
+        self.review_internal(progress, grade, context, &mut rng)
     }
     fn initial_interval(&self) -> chrono::Duration{
         chrono::Duration::days(1)

@@ -29,7 +29,7 @@ pub struct Pronunciation{
     pub ipa: Option<String>,
     pub audio: BTreeMap<String, String>,
 }
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 pub struct WordMorphology{
     pub prefix: Option<String>,
     pub root: Option<String>,
@@ -99,5 +99,13 @@ mod tests{
         let json=serde_json::to_string(&entry).expect("serialize");
         let back: WordEntry=serde_json::from_str(&json).expect("deserialize");
         assert_eq!(entry, back);
+    }
+    #[test]
+    fn word_morphology_default_is_empty(){
+        let morph=WordMorphology::default();
+        assert!(morph.prefix.is_none());
+        assert!(morph.root.is_none());
+        assert!(morph.suffix.is_none());
+        assert!(morph.components.is_empty());
     }
 }

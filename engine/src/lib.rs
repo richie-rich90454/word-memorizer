@@ -6,3 +6,4 @@
 //! into the `ServiceContainer` (AGENTS.md §5).
 pub mod srs;
 pub mod tts;
+pub mod study_modes;

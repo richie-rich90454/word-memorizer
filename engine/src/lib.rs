@@ -9,3 +9,4 @@ pub mod tts;
 pub mod study_modes;
 pub mod gamification;
 pub mod import_export;
+pub mod dictionary;

@@ -10,3 +10,5 @@ pub mod wordnet;
 pub use wordnet::*;
 pub mod ecdict;
 pub use ecdict::*;
+pub mod ccedict;
+pub use ccedict::*;

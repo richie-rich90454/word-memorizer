@@ -11,3 +11,5 @@ pub mod known_words;
 pub use known_words::*;
 pub mod cloze_generator;
 pub use cloze_generator::*;
+pub mod pipeline;
+pub use pipeline::*;

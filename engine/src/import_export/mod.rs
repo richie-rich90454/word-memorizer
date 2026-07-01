@@ -10,3 +10,5 @@ pub mod plain_text;
 pub use plain_text::*;
 pub mod csv;
 pub use csv::*;
+pub mod json_wordlist;
+pub use json_wordlist::*;

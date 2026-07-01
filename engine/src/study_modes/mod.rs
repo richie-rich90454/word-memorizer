@@ -5,3 +5,5 @@
 //! handle. Shared helpers live in [`base`].
 pub mod base;
 pub use base::*;
+pub mod classic_flashcard;
+pub use classic_flashcard::*;

@@ -9,3 +9,5 @@ pub mod classic_flashcard;
 pub use classic_flashcard::*;
 pub mod typed_production;
 pub use typed_production::*;
+pub mod listening_mc;
+pub use listening_mc::*;

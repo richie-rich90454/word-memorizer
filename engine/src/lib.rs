@@ -11,3 +11,4 @@ pub mod gamification;
 pub mod import_export;
 pub mod dictionary;
 pub mod morphology;
+pub mod sentence_mining;

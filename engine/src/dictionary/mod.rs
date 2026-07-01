@@ -8,3 +8,5 @@ pub mod composite;
 pub use composite::*;
 pub mod wordnet;
 pub use wordnet::*;
+pub mod ecdict;
+pub use ecdict::*;

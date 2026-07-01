@@ -1285,6 +1285,9 @@ dependencies = [
 [[package]]
 name = "example-study-mode-tone-drill"
 version = "0.1.0"
+dependencies = [
+ "word-memorizer-core",
+]
 
 [[package]]
 name = "fastrand"

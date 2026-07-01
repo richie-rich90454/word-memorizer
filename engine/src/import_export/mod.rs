@@ -8,3 +8,5 @@
 //! supplying additional trait objects.
 pub mod plain_text;
 pub use plain_text::*;
+pub mod csv;
+pub use csv::*;

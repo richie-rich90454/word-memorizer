@@ -7,3 +7,5 @@
 //! into [`Pipeline`](crate::sentence_mining::pipeline::SentenceMiningPipeline).
 pub mod tokenizer;
 pub use tokenizer::*;
+pub mod known_words;
+pub use known_words::*;

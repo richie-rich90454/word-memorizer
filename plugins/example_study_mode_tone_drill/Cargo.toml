@@ -1,4 +1,9 @@
 [package]
-name = "example-study-mode-tone-drill"
-version.workspace = true
-edition.workspace = true
+name="example-study-mode-tone-drill"
+version.workspace=true
+edition.workspace=true
+[lib]
+name="example_study_mode_tone_drill"
+path="src/lib.rs"
+[dependencies]
+word-memorizer-core={path="../../core"}

@@ -5778,6 +5778,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
+ "uuid",
  "word-memorizer-core",
 ]
 

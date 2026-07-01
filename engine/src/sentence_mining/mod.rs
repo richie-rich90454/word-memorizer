@@ -9,3 +9,5 @@ pub mod tokenizer;
 pub use tokenizer::*;
 pub mod known_words;
 pub use known_words::*;
+pub mod cloze_generator;
+pub use cloze_generator::*;

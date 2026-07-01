@@ -8,3 +8,5 @@ pub mod xp_calculator;
 pub use xp_calculator::*;
 pub mod streak;
 pub use streak::*;
+pub mod achievements;
+pub use achievements::*;

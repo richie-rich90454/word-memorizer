@@ -1,4 +1,11 @@
 [package]
-name = "piper-daemon"
-version.workspace = true
-edition.workspace = true
+name="piper-daemon"
+version.workspace=true
+edition.workspace=true
+[[bin]]
+name="piper-daemon"
+path="src/main.rs"
+[dependencies]
+tokio={version="1.52.3",features=["full"]}
+tracing="0.1.44"
+tracing-subscriber={version="0.3.23",features=["env-filter"]}

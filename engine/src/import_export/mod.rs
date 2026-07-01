@@ -12,3 +12,5 @@ pub mod csv;
 pub use csv::*;
 pub mod json_wordlist;
 pub use json_wordlist::*;
+pub mod anki_apkg;
+pub use anki_apkg::*;

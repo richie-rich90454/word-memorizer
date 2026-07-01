@@ -11,3 +11,5 @@ pub mod typed_production;
 pub use typed_production::*;
 pub mod listening_mc;
 pub use listening_mc::*;
+pub mod listening_typed;
+pub use listening_typed::*;

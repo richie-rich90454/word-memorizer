@@ -6,3 +6,5 @@
 //! [`DictionaryEngine`] trait objects into the composite.
 pub mod composite;
 pub use composite::*;
+pub mod wordnet;
+pub use wordnet::*;

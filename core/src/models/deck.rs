@@ -22,8 +22,8 @@ mod tests{
             description: Some("High-frequency TOEFL words".to_string()),
             uuid: "660e8400-e29b-41d4-a716-446655440000".to_string(),
             is_public: false,
-            created_at: chrono::NaiveDateTime::from_timestamp_opt(1700000000, 0).unwrap(),
-            updated_at: chrono::NaiveDateTime::from_timestamp_opt(1700100000, 0).unwrap(),
+            created_at: chrono::DateTime::from_timestamp(1700000000, 0).unwrap().naive_utc(),
+            updated_at: chrono::DateTime::from_timestamp(1700100000, 0).unwrap().naive_utc(),
         };
         let json=serde_json::to_string(&deck).expect("serialize");
         let back: Deck=serde_json::from_str(&json).expect("deserialize");

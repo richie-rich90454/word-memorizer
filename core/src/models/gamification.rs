@@ -32,7 +32,7 @@ mod tests{
             profile_id: 1,
             amount: 15,
             reason: "correct_answer".to_string(),
-            created_at: chrono::NaiveDateTime::from_timestamp_opt(1700000000, 0).unwrap(),
+            created_at: chrono::DateTime::from_timestamp(1700000000, 0).unwrap().naive_utc(),
         };
         let json=serde_json::to_string(&record).expect("serialize");
         let back: XpRecord=serde_json::from_str(&json).expect("deserialize");
@@ -44,7 +44,7 @@ mod tests{
             id: "first_review".to_string(),
             name: "First Review".to_string(),
             description: "Complete your first review".to_string(),
-            unlocked_at: Some(chrono::NaiveDateTime::from_timestamp_opt(1700000000, 0).unwrap()),
+            unlocked_at: Some(chrono::DateTime::from_timestamp(1700000000, 0).unwrap().naive_utc()),
         };
         let json=serde_json::to_string(&achievement).expect("serialize");
         let back: Achievement=serde_json::from_str(&json).expect("deserialize");

@@ -88,8 +88,8 @@ mod tests{
             audio_urls: vec![],
             image_urls: vec![],
             uuid: "550e8400-e29b-41d4-a716-446655440000".to_string(),
-            created_at: chrono::NaiveDateTime::from_timestamp_opt(1700000000, 0).unwrap(),
-            updated_at: chrono::NaiveDateTime::from_timestamp_opt(1700000000, 0).unwrap(),
+            created_at: chrono::DateTime::from_timestamp(1700000000, 0).unwrap().naive_utc(),
+            updated_at: chrono::DateTime::from_timestamp(1700000000, 0).unwrap().naive_utc(),
         }
     }
     fn sample_deck() -> Deck{
@@ -100,8 +100,8 @@ mod tests{
             description: None,
             uuid: "660e8400-e29b-41d4-a716-446655440000".to_string(),
             is_public: false,
-            created_at: chrono::NaiveDateTime::from_timestamp_opt(1700000000, 0).unwrap(),
-            updated_at: chrono::NaiveDateTime::from_timestamp_opt(1700000000, 0).unwrap(),
+            created_at: chrono::DateTime::from_timestamp(1700000000, 0).unwrap().naive_utc(),
+            updated_at: chrono::DateTime::from_timestamp(1700000000, 0).unwrap().naive_utc(),
         }
     }
     struct DummyImportFormat;

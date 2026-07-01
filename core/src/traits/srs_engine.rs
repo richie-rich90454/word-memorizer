@@ -77,8 +77,8 @@ mod tests{
             ease_factor: 2.5,
             interval_days: 6,
             repetitions: 2,
-            next_review: chrono::NaiveDateTime::from_timestamp_opt(1700000000, 0).unwrap(),
-            last_review: Some(chrono::NaiveDateTime::from_timestamp_opt(1699900000, 0).unwrap()),
+            next_review: chrono::DateTime::from_timestamp(1700000000, 0).unwrap().naive_utc(),
+            last_review: Some(chrono::DateTime::from_timestamp(1699900000, 0).unwrap().naive_utc()),
         }
     }
     struct DummySrsEngine;

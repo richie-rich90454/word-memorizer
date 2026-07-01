@@ -7,3 +7,4 @@
 pub mod srs;
 pub mod tts;
 pub mod study_modes;
+pub mod gamification;

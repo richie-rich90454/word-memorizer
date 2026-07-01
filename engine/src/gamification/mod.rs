@@ -6,3 +6,5 @@
 //! point defined in [`word_memorizer_core::traits::gamification_rule`]).
 pub mod xp_calculator;
 pub use xp_calculator::*;
+pub mod streak;
+pub use streak::*;

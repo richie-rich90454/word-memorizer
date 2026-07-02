@@ -1,10 +1,13 @@
-//! Piper TTS daemon binary (Phase 0 stub).
+//! Piper TTS daemon binary (PLAN.md §3, §10.1).
 //!
-//! This binary will eventually host the out-of-process Piper TTS service
-//! described in PLAN.md §3 ("piper-daemon/ – separate TTS daemon binary").
-//! Phase 0 ships only a compilable stub that initialises the tracing
-//! subscriber, logs a startup message, and exits cleanly so the workspace
-//! builds end-to-end.
+//! Hosts the out-of-process Piper TTS service. Phase 0/5 ships a stub
+//! that initialises the tracing subscriber, exposes the protocol module
+//! and exits cleanly so the workspace builds end-to-end. Phase 5 wires
+//! in the IPC server, audio cache, and TTS engine (commit 5).
+// Temporary: the protocol module is not yet wired into `main`. Removed in
+// commit 5 when the server consumes the request/response types directly.
+#[allow(dead_code)]
+mod protocol;
 use tracing::info;
 use tracing_subscriber::EnvFilter;
 fn main(){

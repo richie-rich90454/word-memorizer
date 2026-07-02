@@ -1307,6 +1307,7 @@ dependencies = [
 name = "example-study-mode-tone-drill"
 version = "0.1.0"
 dependencies = [
+ "tempfile",
  "word-memorizer-core",
 ]
 
@@ -2984,6 +2985,9 @@ dependencies = [
 name = "piper-daemon"
 version = "0.1.0"
 dependencies = [
+ "serde",
+ "serde_json",
+ "tempfile",
  "tokio",
  "tracing",
  "tracing-subscriber",

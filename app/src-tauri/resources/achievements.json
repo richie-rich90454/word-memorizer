@@ -1,0 +1,58 @@
+{
+    "achievements": [
+        {
+            "id": "first_review",
+            "name": "First Steps",
+            "description": "Complete your very first review.",
+            "condition": {
+                "type": "review_count",
+                "value": 1
+            }
+        },
+        {
+            "id": "streak_7",
+            "name": "Week Warrior",
+            "description": "Maintain a 7-day review streak.",
+            "condition": {
+                "type": "streak",
+                "value": 7
+            }
+        },
+        {
+            "id": "streak_30",
+            "name": "Monthly Master",
+            "description": "Maintain a 30-day review streak.",
+            "condition": {
+                "type": "streak",
+                "value": 30
+            }
+        },
+        {
+            "id": "cards_100",
+            "name": "Centurion",
+            "description": "Learn 100 unique cards.",
+            "condition": {
+                "type": "unique_cards",
+                "value": 100
+            }
+        },
+        {
+            "id": "level_5",
+            "name": "Rising Star",
+            "description": "Reach level 5.",
+            "condition": {
+                "type": "level",
+                "value": 5
+            }
+        },
+        {
+            "id": "perfect_10",
+            "name": "Perfectionist",
+            "description": "Submit 10 perfect reviews (grade 5.0).",
+            "condition": {
+                "type": "perfect_reviews",
+                "value": 10
+            }
+        }
+    ]
+}

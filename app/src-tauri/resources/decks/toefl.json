@@ -1,0 +1,68 @@
+{
+    "deck_name": "TOEFL Core",
+    "source_language": "en",
+    "target_language": "zh",
+    "description": "Essential TOEFL vocabulary (sample).",
+    "cards": [
+        {
+            "spelling": "ubiquitous",
+            "data": {
+                "spelling": "ubiquitous",
+                "pronunciation": null,
+                "pos_entries": [
+                    {
+                        "pos": "Adjective",
+                        "definitions": [
+                            {
+                                "text": "Present, appearing, or found everywhere.",
+                                "example": "Smartphones are now ubiquitous.",
+                                "synonyms": ["omnipresent", "pervasive"],
+                                "source": null
+                            }
+                        ]
+                    }
+                ],
+                "examples": ["The ubiquitous influence of the internet is clear."],
+                "synonyms": ["omnipresent", "pervasive"],
+                "antonyms": ["rare", "scarce"],
+                "frequency": 4.5,
+                "etymology": "Latin 'ubique' (everywhere).",
+                "morphology": null,
+                "tags": ["toefl", "academic"],
+                "extensions": {}
+            },
+            "audio_urls": [],
+            "image_urls": []
+        },
+        {
+            "spelling": "meticulous",
+            "data": {
+                "spelling": "meticulous",
+                "pronunciation": null,
+                "pos_entries": [
+                    {
+                        "pos": "Adjective",
+                        "definitions": [
+                            {
+                                "text": "Showing great attention to detail; very careful.",
+                                "example": "He kept meticulous records.",
+                                "synonyms": ["thorough", "diligent"],
+                                "source": null
+                            }
+                        ]
+                    }
+                ],
+                "examples": ["The research was carried out with meticulous care."],
+                "synonyms": ["thorough", "diligent", "scrupulous"],
+                "antonyms": ["careless", "sloppy"],
+                "frequency": 4.0,
+                "etymology": "Latin 'meticulosus' (fearful).",
+                "morphology": null,
+                "tags": ["toefl"],
+                "extensions": {}
+            },
+            "audio_urls": [],
+            "image_urls": []
+        }
+    ]
+}

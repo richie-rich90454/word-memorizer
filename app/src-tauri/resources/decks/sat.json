@@ -1,0 +1,68 @@
+{
+    "deck_name": "SAT Core",
+    "source_language": "en",
+    "target_language": "zh",
+    "description": "High-frequency SAT vocabulary (sample).",
+    "cards": [
+        {
+            "spelling": "ephemeral",
+            "data": {
+                "spelling": "ephemeral",
+                "pronunciation": null,
+                "pos_entries": [
+                    {
+                        "pos": "Adjective",
+                        "definitions": [
+                            {
+                                "text": "Lasting for a very short time.",
+                                "example": "Fame can be ephemeral.",
+                                "synonyms": ["transient", "fleeting"],
+                                "source": null
+                            }
+                        ]
+                    }
+                ],
+                "examples": ["The ephemeral rainbow faded quickly."],
+                "synonyms": ["transient", "fleeting", "momentary"],
+                "antonyms": ["permanent", "eternal"],
+                "frequency": 4.2,
+                "etymology": "Greek 'ephemeros' (lasting only a day).",
+                "morphology": null,
+                "tags": ["sat", "formal"],
+                "extensions": {}
+            },
+            "audio_urls": [],
+            "image_urls": []
+        },
+        {
+            "spelling": "pragmatic",
+            "data": {
+                "spelling": "pragmatic",
+                "pronunciation": null,
+                "pos_entries": [
+                    {
+                        "pos": "Adjective",
+                        "definitions": [
+                            {
+                                "text": "Dealing with things sensibly and realistically.",
+                                "example": "She took a pragmatic approach to the problem.",
+                                "synonyms": ["practical"],
+                                "source": null
+                            }
+                        ]
+                    }
+                ],
+                "examples": ["A pragmatic solution was chosen over the ideal one."],
+                "synonyms": ["practical", "realistic"],
+                "antonyms": ["idealistic"],
+                "frequency": 3.8,
+                "etymology": "Latin 'pragmaticus'.",
+                "morphology": null,
+                "tags": ["sat"],
+                "extensions": {}
+            },
+            "audio_urls": [],
+            "image_urls": []
+        }
+    ]
+}

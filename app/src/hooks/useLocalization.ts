@@ -1,5 +1,6 @@
 import {create} from 'zustand';
 import {getAllStrings, listLocales} from '../api/endpoints/i18n';
+import {FALLBACK_STRINGS} from '../i18n/fallback';
 import type {LocaleInfo, LocalizedStrings} from '../api/types';
 const DEFAULT_LOCALE='en';
 interface LocalizationState{
@@ -12,9 +13,12 @@ interface LocalizationState{
     loadLocales: () => Promise<void>;
     t: (key: string, vars?: Record<string, string|number>) => string;
 }
+function mergeStrings(backend: LocalizedStrings): LocalizedStrings{
+    return {...FALLBACK_STRINGS, ...backend};
+}
 export const useLocalizationStore=create<LocalizationState>((set, get) => ({
     locale: DEFAULT_LOCALE,
-    strings: {},
+    strings: {...FALLBACK_STRINGS},
     locales: [],
     isLoading: false,
     setLocale: async (locale: string) => {
@@ -24,11 +28,11 @@ export const useLocalizationStore=create<LocalizationState>((set, get) => ({
     loadStrings: async () => {
         set({isLoading: true});
         try{
-            const strings=await getAllStrings(get().locale);
-            set({strings, isLoading: false});
+            const backend=await getAllStrings(get().locale);
+            set({strings: mergeStrings(backend), isLoading: false});
         }
         catch{
-            set({isLoading: false});
+            set({strings: {...FALLBACK_STRINGS}, isLoading: false});
         }
     },
     loadLocales: async () => {

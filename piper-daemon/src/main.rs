@@ -14,6 +14,8 @@ mod engine;
 #[allow(dead_code)]
 mod protocol;
 #[allow(dead_code)]
+mod server;
+#[allow(dead_code)]
 mod wav;
 use tracing::info;
 use tracing_subscriber::EnvFilter;

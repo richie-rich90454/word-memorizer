@@ -8,3 +8,5 @@ path="src/lib.rs"
 crate-type=["cdylib","rlib"]
 [dependencies]
 word-memorizer-core={path="../../core"}
+[dev-dependencies]
+tempfile="3.27.0"

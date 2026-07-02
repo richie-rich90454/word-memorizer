@@ -189,6 +189,7 @@ fn response_to_json(result: &SynthesisResult) -> ServerResult<String>{
     Ok(serde_json::to_string(&response)?)
 }
 /// Write `json` followed by a newline to the connection.
+#[allow(dead_code)]
 async fn write_json_line<W>(writer: &mut W, json: &str) -> Result<(), std::io::Error>
 where
     W: AsyncWrite+Unpin,

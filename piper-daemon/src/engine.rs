@@ -62,6 +62,7 @@ impl StubEngine{
         StubEngine{ cache_dir }
     }
     /// Directory where cached WAV files are stored.
+    #[allow(dead_code)]
     pub fn cache_dir(&self) -> &Path{
         &self.cache_dir
     }

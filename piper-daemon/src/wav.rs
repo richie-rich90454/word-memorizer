@@ -37,6 +37,7 @@ const FMT_CHUNK_SIZE: u32=16;
 /// Total size of the WAV header (RIFF + fmt + data chunk headers).
 pub const WAV_HEADER_SIZE: u32=44;
 /// Metadata parsed back from a WAV header (used by tests and `StubEngine`).
+#[allow(dead_code)]
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct WavHeader{
     pub sample_rate: u32,
@@ -91,6 +92,7 @@ fn num_samples(duration_ms: u32, sample_rate: u32) -> u32{
 /// Returns `None` if the bytes do not start with a valid RIFF/WAVE/fmt /
 /// data layout. Useful for round-trip verification in tests and for the
 /// stub engine to read back the duration of a synthesised file.
+#[allow(dead_code)]
 pub fn parse_wav_header(bytes: &[u8]) -> Option<WavHeader>{
     if bytes.len()<WAV_HEADER_SIZE as usize{
         return None;

@@ -34,10 +34,12 @@ impl AudioCache{
         AudioCache{ cache_dir, max_age_days }
     }
     /// Directory where cached WAV files are stored.
+    #[allow(dead_code)]
     pub fn cache_dir(&self) -> &Path{
         &self.cache_dir
     }
     /// Configured maximum age in days for cached entries.
+    #[allow(dead_code)]
     pub fn max_age_days(&self) -> u64{
         self.max_age_days
     }
@@ -77,6 +79,7 @@ impl AudioCache{
     /// Best-effort: file-system errors during deletion are ignored so that a
     /// single missing file does not abort the sweep. Returns `Ok(0)` if the
     /// cache directory does not exist.
+    #[allow(dead_code)]
     pub fn evict_expired(&self) -> Result<usize, std::io::Error>{
         if !self.cache_dir.exists(){
             return Ok(0);
@@ -130,6 +133,7 @@ impl AudioCache{
     }
 }
 /// Return `true` if `path` ends with the cache extension.
+#[allow(dead_code)]
 fn is_cache_file(path: &Path) -> bool{
     path.extension().and_then(|e| e.to_str())==Some(CACHE_EXT)
 }

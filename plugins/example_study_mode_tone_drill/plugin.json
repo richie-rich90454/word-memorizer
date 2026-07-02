@@ -1,0 +1,11 @@
+{
+    "id":"tone-drill",
+    "name":"Tone Drill",
+    "version":"0.1.0",
+    "author":"word-memorizer contributors",
+    "description":"Drill study mode focused on tones and pronunciation",
+    "entry_point":"word_memorizer_plugin_create",
+    "destroy_point":"word_memorizer_plugin_destroy",
+    "homepage":null,
+    "license":"MIT"
+}

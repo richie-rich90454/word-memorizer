@@ -1,0 +1,42 @@
+name: CI
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+jobs:
+    rust:
+        runs-on: ${{ matrix.os }}
+        strategy:
+            fail-fast: false
+            matrix:
+                os: [ubuntu-latest, windows-latest, macos-latest]
+        steps:
+            - uses: actions/checkout@v4
+            - uses: dtolnay/rust-toolchain@stable
+              with:
+                  components: clippy, rustfmt
+            - uses: Swatinem/rust-cache@v2
+            - name: Install system dependencies (Linux)
+              if: matrix.os == 'ubuntu-latest'
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev
+            - name: Build (excluding Tauri app)
+              run: cargo build --workspace --exclude word-memorizer
+            - name: Clippy
+              run: cargo clippy --workspace --exclude word-memorizer --all-targets -- -D warnings
+            - name: Test
+              run: cargo test --workspace --exclude word-memorizer
+    frontend:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 20
+            - run: npm ci
+            - name: TypeScript check
+              run: npx tsc --noEmit
+            - name: ESLint
+              run: npm run lint

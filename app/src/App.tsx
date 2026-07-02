@@ -1,41 +1,68 @@
-import {useState} from 'react';
-import reactLogo from './assets/react.svg';
-import {invoke} from '@tauri-apps/api/core';
-import './App.css';
-function App() {
-    const [greetMsg, setGreetMsg] = useState('');
-    const [name, setName] = useState('');
-    async function greet() {
-        // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-        setGreetMsg(await invoke('greet', {name}));
-    }
-    return (
-        <main className="container">
-            <h1>Welcome to Tauri + React</h1>
-            <div className="row">
-                <a href="https://vite.dev" target="_blank">
-                    <img src="/vite.svg" className="logo vite" alt="Vite logo" />
-                </a>
-                <a href="https://tauri.app" target="_blank">
-                    <img src="/tauri.svg" className="logo tauri" alt="Tauri logo" />
-                </a>
-                <a href="https://react.dev" target="_blank">
-                    <img src={reactLogo} className="logo react" alt="React logo" />
-                </a>
+import {useState, type ReactNode} from 'react';
+import {HashRouter, Navigate, Route, Routes} from 'react-router-dom';
+import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
+import {AppShell} from './components/layout/AppShell';
+import {OnboardingWizard} from './components/onboarding/OnboardingWizard';
+import {DecksPage} from './pages/DecksPage';
+import {ReviewPage} from './pages/ReviewPage';
+import {StatsDashboard} from './components/stats/StatsDashboard';
+import {SettingsPage} from './components/settings/SettingsPage';
+import {useProfiles} from './hooks/useProfiles';
+const queryClient=new QueryClient({
+    defaultOptions: {
+        queries: {
+            retry: 1,
+            refetchOnWindowFocus: false,
+            staleTime: 30_000,
+        },
+    },
+});
+interface ProfileGateProps{
+    children: (profileId: number) => ReactNode;
+    onRequireOnboarding?: () => void;
+}
+function ProfileGate({children}: ProfileGateProps){
+    const {profiles, isLoading, error}=useProfiles();
+    if(isLoading){
+        return (
+            <div className="flex items-center justify-center p-8 text-[var(--color-text-muted)]" aria-busy="true">
+                Loading…
             </div>
-            <p>Click on the Tauri, Vite, and React logos to learn more.</p>
-            <form
-                className="row"
-                onSubmit={(e) => {
-                    e.preventDefault();
-                    greet();
-                }}
-            >
-                <input id="greet-input" onChange={(e) => setName(e.currentTarget.value)} placeholder="Enter a name..." />
-                <button type="submit">Greet</button>
-            </form>
-            <p>{greetMsg}</p>
-        </main>
+        );
+    }
+    if(error){
+        return (
+            <section role="alert" className="m-4 rounded-lg border border-red-500 bg-red-50 p-4 text-red-700">
+                Failed to load profiles: {error instanceof Error ? error.message : String(error)}
+            </section>
+        );
+    }
+    if(profiles.length===0){
+        return <OnboardingWizard/>;
+    }
+    return <>{children(profiles[0].id)}</>;
+}
+function RoutedApp(){
+    return (
+        <Routes>
+            <Route element={<AppShell/>}>
+                <Route path="/" element={<Navigate to="/decks" replace/>}/>
+                <Route path="/decks" element={<ProfileGate>{(profileId) => <DecksPage profileId={profileId}/>}</ProfileGate>}/>
+                <Route path="/review" element={<ProfileGate>{(profileId) => <ReviewPage profileId={profileId}/>}</ProfileGate>}/>
+                <Route path="/stats" element={<ProfileGate>{(profileId) => <StatsDashboard profileId={profileId}/>}</ProfileGate>}/>
+                <Route path="/settings" element={<ProfileGate>{(profileId) => <SettingsPage profileId={profileId}/>}</ProfileGate>}/>
+                <Route path="*" element={<Navigate to="/decks" replace/>}/>
+            </Route>
+        </Routes>
     );
 }
-export default App;
+export default function App(){
+    const [client]=useState(() => queryClient);
+    return (
+        <QueryClientProvider client={client}>
+            <HashRouter>
+                <RoutedApp/>
+            </HashRouter>
+        </QueryClientProvider>
+    );
+}

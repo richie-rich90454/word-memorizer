@@ -55,7 +55,7 @@ export function CardEditorModal({open, onOpenChange, initialCard, onSubmit, onAu
             ...base,
             spelling,
             pos_entries: definitions.length>0
-                ? [{pos: 'Other', definitions}]
+                ? [{pos: {Other: 'Unknown'}, definitions}]
                 : base.pos_entries,
             examples,
             tags: tagList,

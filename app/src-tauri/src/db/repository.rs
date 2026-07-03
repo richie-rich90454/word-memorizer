@@ -13,7 +13,6 @@
 //! the numeric `id` is set to `0` (placeholder) and the model's `uuid`
 //! field carries the TEXT domain identifier so commands can round-trip
 //! entities without exposing the numeric/double ID mismatch.
-use chrono::NaiveDateTime;
 use serde::{Deserialize, Serialize};
 use sqlx::Row;
 use uuid::Uuid;

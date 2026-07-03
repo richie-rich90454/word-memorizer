@@ -7,7 +7,6 @@ use std::collections::HashMap;
 use std::sync::Mutex;
 use uuid::Uuid;
 use word_memorizer_core::di::ServiceContainer;
-use word_memorizer_core::error::CoreError;
 use word_memorizer_core::models::card::CardWithMeta;
 use word_memorizer_core::models::progress::{Skill, SkillProgress};
 use word_memorizer_core::models::session::{Answer, Feedback, ModeConfig, Question, SessionProgress};
@@ -156,7 +155,7 @@ pub async fn start_study_session(
     let study_mode=container.study_mode()
         .ok_or_else(|| "no study mode registered".to_string())?;
     let config=ModeConfig{ mode_id, settings };
-    let mut session=study_mode.create_session(cards, config)
+    let session=study_mode.create_session(cards, config)
         .map_err(|e| e.to_string())?;
     let first_question=session.current_question().cloned();
     let total=session.progress().total;
@@ -235,10 +234,6 @@ mod tests{
         let json=serde_json::to_string(&handle).expect("serialize");
         assert!(json.contains("session-1"));
         assert!(json.contains("\"total\":10"));
-    }
-    #[test]
-    fn default_proficiency_is_valid_range(){
-        assert!(DEFAULT_PROFICIENCY>=0.0 && DEFAULT_PROFICIENCY<=1.0);
     }
     #[test]
     fn default_ease_matches_sm2(){

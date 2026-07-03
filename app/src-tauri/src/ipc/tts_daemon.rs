@@ -57,7 +57,7 @@ impl TtsDaemonManager{
     /// logs appear in the host process's console for debugging.
     pub fn start(&self, binary_path: &Path) -> Result<(), CoreError>{
         let mut guard=self.daemon_process.lock()
-            .map_err(|e| CoreError::Io(e.to_string()))?;
+            .map_err(|e| CoreError::Config(e.to_string()))?;
         if guard.is_some(){
             return Err(CoreError::Config("piper daemon already running".to_string()));
         }
@@ -68,7 +68,7 @@ impl TtsDaemonManager{
             .stdout(Stdio::inherit())
             .stderr(Stdio::inherit())
             .spawn()
-            .map_err(|e| CoreError::Io(format!("failed to spawn piper daemon: {}", e)))?;
+            .map_err(CoreError::Io)?;
         *guard=Some(child);
         Ok(())
     }
@@ -79,9 +79,9 @@ impl TtsDaemonManager{
     /// [`CoreError::Io`].
     pub fn stop(&self) -> Result<(), CoreError>{
         let mut guard=self.daemon_process.lock()
-            .map_err(|e| CoreError::Io(e.to_string()))?;
+            .map_err(|e| CoreError::Config(e.to_string()))?;
         if let Some(mut child)=guard.take(){
-            child.kill().map_err(|e| CoreError::Io(e.to_string()))?;
+            child.kill().map_err(CoreError::Io)?;
             let _=child.wait();
         }
         Ok(())

@@ -13,8 +13,4 @@ serde_json="1.0.150"
 uuid={version="1.23.4",features=["v4"]}
 csv="1.4.0"
 [dev-dependencies]
-criterion="0.8.2"
 tempfile="3.27.0"
-[[bench]]
-name="sm2_benchmark"
-harness=false
